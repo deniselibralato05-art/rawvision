@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAW VISION — G-Details × Filanda Motta</title>
+<meta name="description" content="26 Giugno 2026 · Filanda Motta, Mogliano Veneto. Un evento senza filtri digitali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #c0392b;
+    --red-dim: rgba(192,57,43,0.15);
+    --bg: #0e0c0b;
+    --bg2: #16120f;
+    --border: #2a2420;
+    --border2: #3a3028;
+    --text: #f0ede8;
+    --text-soft: #a09890;
+    --text-muted: #6a6058;
+    --text-dim: #4a4440;
+    --cream: #f5f0e3;
+    --cream-dark: #1a1510;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+  }
+
+  .page { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; min-height: 100vh; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 56px 28px 44px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 55% at 50% 110%, rgba(192,57,43,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 20vw, 108px);
+    line-height: 0.88;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .hero-title span { color: var(--red); }
+  .hero-date {
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    margin-top: 18px;
+  }
+  .divider {
+    width: 36px; height: 1px;
+    background: var(--red);
+    margin: 22px auto;
+  }
+  .hero-desc {
+    font-size: 14px;
+    color: var(--text-soft);
+    max-width: 320px;
+    margin: 0 auto;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ── STEP DOTS ── */
+  .step-bar {
+    display: flex; gap: 6px;
+    justify-content: center;
+    padding: 18px 0 0;
+  }
+  .dot {
+    width: 30px; height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    transition: background 0.4s;
+  }
+  .dot.active { background: var(--red); }
+
+  /* ── SCREENS ── */
+  .screen { display: none; padding: 28px 24px 48px; animation: fadeIn 0.3s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  /* ── PATTO BOX ── */
+  .patto-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+  .patto-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .rule {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 13px;
+    color: var(--text-soft);
+    line-height: 1.55;
+  }
+  .rule:last-child { border-bottom: none; padding-bottom: 0; }
+  .rule-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--red);
+    min-width: 20px;
+    line-height: 1;
+    padding-top: 1px;
+  }
+
+  /* ── CHECKBOX ── */
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    user-select: none;
+  }
+  .check-row:hover { border-color: var(--border2); }
+  .check-row.on { border-color: var(--red); }
+  .box {
+    width: 18px; height: 18px;
+    border: 1px solid #4a4440;
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+  .check-row.on .box { background: var(--red); border-color: var(--red); }
+  .chk-svg { display: none; }
+  .check-row.on .chk-svg { display: block; }
+  .check-text { font-size: 12px; color: #8a8278; line-height: 1.55; }
+
+  /* ── COUNTER ── */
+  .counter-zone {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 22px;
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .counter-zone::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 3px;
+    background: var(--red);
+    width: var(--p, 0%);
+    transition: width 1s linear;
+    border-radius: 0 2px 2px 0;
+  }
+  .c-label {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .c-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--text);
+    transition: color 0.3s;
+  }
+  .c-num.urgent { color: var(--red); }
+  .c-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    font-style: italic;
+    font-family: 'Special Elite', monospace;
+  }
+  .c-ok {
+    font-size: 13px;
+    color: #7bc67e;
+    margin-top: 8px;
+    display: none;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    width: 100%;
+    background: var(--red);
+    color: #f5f0e8;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 19px;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    display: block;
+    text-align: center;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn:active { transform: scale(0.985); }
+  .btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+
+  .btn-ghost {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: border-color 0.2s, color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-ghost:hover { border-color: #4a4440; color: var(--text); }
+
+  /* ── FORM ── */
+  .f-group { margin-bottom: 18px; }
+  .f-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .f-input {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 13px 14px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .f-input:focus { border-color: var(--red); }
+  .f-input::placeholder { color: var(--text-dim); }
+  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .err { font-size: 12px; color: var(--red); margin-top: 5px; display: none; }
+
+  /* ── TICKET ── */
+  .ticket-wrap { text-align: center; padding: 20px 0; }
+  .ticket {
+    background: var(--cream);
+    color: var(--cream-dark);
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 320px;
+    margin: 0 auto;
+    position: relative;
+    font-family: 'Special Elite', monospace;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.04);
+  }
+  .t-head {
+    background: var(--cream-dark);
+    padding: 22px 20px 18px;
+    text-align: center;
+  }
+  .t-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    letter-spacing: 0.16em;
+    color: var(--cream);
+  }
+  .t-logo span { color: var(--red); }
+  .t-sub { font-size: 10px; letter-spacing: 0.28em; color: #6a6058; margin-top: 4px; text-transform: uppercase; }
+
+  .t-body { padding: 20px 20px 16px; }
+  .t-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.06em;
+    color: var(--cream-dark);
+    text-align: center;
+    margin-bottom: 18px;
+    word-break: break-word;
+  }
+  .t-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 9px 0;
+    border-bottom: 0.5px dashed #c8bfaa;
+  }
+  .t-row:last-of-type { border-bottom: none; }
+  .t-field { font-size: 9px; letter-spacing: 0.2em; color: #8a8278; text-transform: uppercase; margin-bottom: 3px; }
+  .t-val { font-size: 13px; color: var(--cream-dark); }
+
+  .t-tear {
+    height: 1px;
+    background: repeating-linear-gradient(to right, #c8bfaa 0, #c8bfaa 8px, transparent 8px, transparent 16px);
+    position: relative;
+  }
+  .t-tear::before, .t-tear::after {
+    content: '';
+    position: absolute;
+    width: 20px; height: 20px;
+    background: var(--bg);
+    border-radius: 50%;
+    top: -10px;
+  }
+  .t-tear::before { left: -10px; }
+  .t-tear::after { right: -10px; }
+
+  .t-barcode { padding: 16px 20px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .bars { display: flex; gap: 2px; align-items: center; }
+  .bar { background: var(--cream-dark); border-radius: 1px; }
+  .t-code { font-size: 10px; letter-spacing: 0.14em; color: #8a8278; }
+
+  .t-stamp {
+    position: absolute;
+    top: 82px; right: 16px;
+    width: 66px; height: 66px;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transform: rotate(-15deg);
+    opacity: 0.65;
+  }
+  .stamp-txt {
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--red);
+    line-height: 1.4;
+  }
+
+  /* ── SUCCESS HEAD ── */
+  .s-head { text-align: center; margin-bottom: 8px; }
+  .s-icon {
+    width: 50px; height: 50px;
+    background: var(--red-dim);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+  }
+  .s-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .s-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+    font-family: 'Special Elite', monospace;
+    line-height: 1.6;
+  }
+
+  .note-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .note-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .note-txt { font-size: 13px; color: var(--text-soft); line-height: 1.65; font-family: 'Special Elite', monospace; }
+
+  @media (max-width: 400px) {
+    .hero { padding: 44px 20px 36px; }
+    .screen { padding: 24px 18px 48px; }
+    .f-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">G-Details × Filanda Motta — Accredito esclusivo</div>
+    <div class="hero-title">RAW<br><span>VISION</span></div>
+    <div class="hero-date">26 · 06 · 2026 &nbsp;·&nbsp; MOGLIANO VENETO</div>
+    <div class="divider"></div>
+    <div class="hero-desc">Un evento dove lo schermo è un filtro. G-Details ti invita a scoprire la realtà — senza distrazioni.</div>
+  </div>
+
+  <!-- STEP DOTS -->
+  <div class="step-bar">
+    <div class="dot active" id="d1"></div>
+    <div class="dot" id="d2"></div>
+    <div class="dot" id="d3"></div>
+  </div>
+
+  <!-- ── SCREEN 1: PATTO + COUNTER ── -->
+  <div class="screen active" id="s1">
+    <div class="sec-label">Il patto di esplorazione</div>
+
+    <div class="patto-box">
+      <div class="patto-title">Le regole del gioco</div>
+      <div class="rule">
+        <div class="rule-n">01</div>
+        <div>Accetto di sigillare il mio smartphone all'ingresso tramite tecnologia Yondr per tutta la durata dell'evento.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-n">02</div>
+        <div>Comprendo che le uniche memorie saranno quelle catturate da fotocamere Polaroid e rullini 35mm.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-n">03</div>
+        <div>Sono pronto a vivere l'istante senza filtri digitali — raw e autentico.</div>
+      </div>
+    </div>
+
+    <div class="check-row" id="chk" onclick="toggleCheck()">
+      <div class="box">
+        <svg class="chk-svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <path d="M2 5L4.2 7.5L8 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="check-text">Accetto il Patto di Esplorazione e le condizioni dell'evento Raw Vision. Entro consapevole di ciò che mi aspetta.</div>
+    </div>
+
+    <div style="margin: 24px 0 20px">
+      <div class="sec-label">Prova di distacco digitale</div>
+      <div class="counter-zone" id="czone">
+        <div class="c-label">Tieni la pagina aperta senza bloccarla</div>
+        <div class="c-num" id="cnum">60</div>
+        <div class="c-sub" id="csub">lo schermo è un filtro — dimostraci che puoi resistere</div>
+        <div class="c-ok" id="cok">✓ Prova superata — benvenuto nel raw</div>
+      </div>
+    </div>
+
+    <button class="btn" id="btn1" onclick="goTo2()" disabled>FIRMA IL PATTO &amp; CONTINUA</button>
+  </div>
+
+  <!-- ── SCREEN 2: FORM ── -->
+  <div class="screen" id="s2">
+    <div class="sec-label">Il tuo accredito</div>
+
+    <div class="f-group">
+      <div class="f-row">
+        <div>
+          <label class="f-label">Nome</label>
+          <input class="f-input" type="text" id="fname" placeholder="Lorenzo" autocomplete="given-name">
+        </div>
+        <div>
+          <label class="f-label">Cognome</label>
+          <input class="f-input" type="text" id="lname" placeholder="Mancini" autocomplete="family-name">
+        </div>
+      </div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">Email</label>
+      <input class="f-input" type="email" id="femail" placeholder="nome@email.com" autocomplete="email">
+      <div class="err" id="eerr">Inserisci un'email valida</div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">Instagram (opzionale)</label>
+      <input class="f-input" type="text" id="fig" placeholder="@username">
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">Come hai scoperto l'evento?</label>
+      <select class="f-input" id="fsrc" style="cursor:pointer;">
+        <option value="" disabled selected>Seleziona</option>
+        <option>Instagram G-Details</option>
+        <option>Amico / passaparola</option>
+        <option>Newsletter</option>
+        <option>Altro</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="submit()">GENERA IL MIO PASS</button>
+    <button class="btn-ghost" onclick="goTo1()">← Torna indietro</button>
+  </div>
+
+  <!-- ── SCREEN 3: TICKET ── -->
+  <div class="screen" id="s3">
+    <div class="s-head">
+      <div class="s-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M4 11L9 16L18 6" stroke="#c0392b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="s-title">Accredito Confermato</div>
+      <div class="s-desc">"Lo schermo è un filtro.<br>G-Details è la realtà."</div>
+    </div>
+
+    <div class="ticket-wrap">
+      <div class="ticket">
+        <div class="t-head">
+          <div class="t-logo">G·<span>DETAILS</span></div>
+          <div class="t-sub">Admission Pass · No Phone Zone</div>
+        </div>
+
+        <div class="t-body">
+          <div class="t-name" id="tname">NOME COGNOME</div>
+          <div class="t-row">
+            <div><div class="t-field">Evento</div><div class="t-val">Raw Vision</div></div>
+            <div style="text-align:right"><div class="t-field">Data</div><div class="t-val">26 GIU 2026</div></div>
+          </div>
+          <div class="t-row">
+            <div><div class="t-field">Location</div><div class="t-val">Filanda Motta</div></div>
+            <div style="text-align:right"><div class="t-field">Orario</div><div class="t-val">20:00</div></div>
+          </div>
+          <div class="t-row">
+            <div><div class="t-field">Accesso</div><div class="t-val">Patto firmato ✓</div></div>
+            <div style="text-align:right"><div class="t-field">N. Pass</div><div class="t-val" id="tpass">RV-0000</div></div>
+          </div>
+        </div>
+
+        <div class="t-stamp">
+          <div class="stamp-txt">RAW<br>ONLY<br>VISION</div>
+        </div>
+
+        <div class="t-tear"></div>
+
+        <div class="t-barcode">
+          <div class="bars" id="bars"></div>
+          <div class="t-code" id="tcode">RV·2026·000000</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <div class="note-label">Dopo l'evento</div>
+      <div class="note-txt">Le tue Polaroid e i rullini diventano<br>l'archivio digitale unico di Raw Vision.<br>Nostalgia autentica, hype reale.</div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+  var pactOk = false;
+  var timerOk = false;
+  var secs = 60;
+  var iv = null;
+
+  function toggleCheck() {
+    var el = document.getElementById('chk');
+    el.classList.toggle('on');
+    pactOk = el.classList.contains('on');
+    checkBtn1();
+  }
+
+  function checkBtn1() {
+    document.getElementById('btn1').disabled = !(pactOk && timerOk);
+  }
+
+  function setDots(n) {
+    ['d1','d2','d3'].forEach(function(id, i) {
+      document.getElementById(id).classList.toggle('active', i < n);
+    });
+  }
+
+  function goTo1() {
+    document.getElementById('s2').classList.remove('active');
+    document.getElementById('s1').classList.add('active');
+    setDots(1);
+  }
+
+  function goTo2() {
+    document.getElementById('s1').classList.remove('active');
+    document.getElementById('s2').classList.add('active');
+    setDots(2);
+  }
+
+  function submit() {
+    var fn = document.getElementById('fname').value.trim();
+    var ln = document.getElementById('lname').value.trim();
+    var em = document.getElementById('femail').value.trim();
+    var err = document.getElementById('eerr');
+
+    if (!em || !/\S+@\S+\.\S+/.test(em)) {
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+
+    var name = ((fn || 'OSPITE') + ' ' + (ln || '')).trim().toUpperCase();
+    document.getElementById('tname').textContent = name;
+
+    var pass = 'RV-' + (Math.floor(Math.random() * 9000) + 1000);
+    var code = 'RV·2026·' + (Math.floor(Math.random() * 900000) + 100000);
+    document.getElementById('tpass').textContent = pass;
+    document.getElementById('tcode').textContent = code;
+
+    var bc = document.getElementById('bars');
+    bc.innerHTML = '';
+    for (var i = 0; i < 42; i++) {
+      var b = document.createElement('div');
+      b.className = 'bar';
+      b.style.width = (Math.random() > 0.55 ? 3 : Math.random() > 0.4 ? 2 : 1) + 'px';
+      b.style.height = (28 + Math.floor(Math.random() * 16)) + 'px';
+      bc.appendChild(b);
+    }
+
+    document.getElementById('s2').classList.remove('active');
+    document.getElementById('s3').classList.add('active');
+    setDots(3);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* COUNTER */
+  iv = setInterval(function() {
+    secs--;
+    var el = document.getElementById('cnum');
+    var zone = document.getElementById('czone');
+    el.textContent = secs;
+    var pct = ((60 - secs) / 60 * 100).toFixed(1) + '%';
+    zone.style.setProperty('--p', pct);
+    if (secs <= 10) el.classList.add('urgent');
+    if (secs <= 0) {
+      clearInterval(iv);
+      timerOk = true;
+      el.textContent = '✓';
+      el.classList.remove('urgent');
+      el.style.fontSize = '44px';
+      document.getElementById('csub').style.display = 'none';
+      document.getElementById('cok').style.display = 'block';
+      zone.style.setProperty('--p', '100%');
+      checkBtn1();
+    }
+  }, 1000);
+</script>
+</body>
+</html>
